@@ -2,26 +2,21 @@
 """
 generate_profile_card.py
 Generates an ultra-aesthetic, high-fidelity profile card SVG matching igorovh's GitHub profile.
-Features:
-- Dark obsidian aesthetic (#0d1117 -> #090d16) with subtle 1px border (#21262d)
+100% pure vector SVG compliant with GitHub's strict Content Security Policy (CSP):
+- No external @import font requests
+- No raster <image> tags (which trigger GitHub's "Invalid image source" error)
+- Pure vector shapes, gradients, and native system font stacks
+- Dark obsidian aesthetic (#0d1117 -> #090d16) with 1px border (#21262d)
 - Typography with italic serif signature accent in soft rose (#e5989b)
 - GitHub stats & language distribution bar + 2-column legend
 - AI usage (tokenmaxxing) stats & model breakdown bar + 3-column legend
 - Circular bubble activity heatmap with peak day and velocity metrics
-- Base64 avatar embedding with glowing halo ring
+- Pure vector luxury monogram avatar with glowing halo ring
 - Clean footer links
 """
 
 import os
-import json
-import base64
 import random
-
-def load_avatar_base64(photo_path="source-photo.jpg"):
-    if os.path.exists(photo_path):
-        with open(photo_path, "rb") as f:
-            return base64.b64encode(f.read()).decode("utf-8")
-    return None
 
 def generate_heatmap_pattern(num_weeks=30):
     """
@@ -132,7 +127,6 @@ def generate_svg(output_path="profile-card.svg"):
         ("nov", 428)
     ]
     
-    avatar_b64 = load_avatar_base64("source-photo.jpg")
     contributions = generate_heatmap_pattern(num_weeks=30)
     
     width = 890
@@ -142,11 +136,9 @@ def generate_svg(output_path="profile-card.svg"):
     svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%" style="background: transparent;">')
     svg.append('''<defs>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
-      
-      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif; }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; }
       .font-serif { font-family: "Playfair Display", Georgia, Baskerville, "Times New Roman", serif; }
-      .font-mono { font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .font-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
       
       .title-greeting { font-size: 36px; font-weight: 500; fill: #f0f6fc; letter-spacing: -0.5px; }
       .title-name { font-size: 38px; font-style: italic; font-weight: 600; fill: #e5989b; }
@@ -199,6 +191,11 @@ def generate_svg(output_path="profile-card.svg"):
       <stop offset="100%" stop-color="#090d16" />
     </linearGradient>
     
+    <linearGradient id="avatar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d1522" />
+      <stop offset="100%" stop-color="#111726" />
+    </linearGradient>
+    
     <linearGradient id="avatar-ring" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#e5989b" />
       <stop offset="100%" stop-color="#38bdf8" />
@@ -218,14 +215,15 @@ def generate_svg(output_path="profile-card.svg"):
     svg.append(f'  <text x="42" y="110" class="subtitle">{sub2}</text>')
     svg.append('</g>')
     
-    # Avatar (aligned flush with right divider at x=848)
+    # Pure Vector Luxury Monogram Avatar (100% vector, zero external image dependency)
     svg.append(f'<circle cx="808" cy="68" r="44" fill="none" stroke="url(#avatar-ring)" stroke-width="2" class="pulse-ring"/>')
-    if avatar_b64:
-        svg.append(f'<image href="data:image/jpeg;base64,{avatar_b64}" x="768" y="28" width="80" height="80" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>')
-    else:
-        svg.append(f'<circle cx="808" cy="68" r="40" fill="#1c2128"/>')
-        svg.append(f'<text x="808" y="74" text-anchor="middle" fill="#e5989b" font-size="22" font-family="Playfair Display" font-style="italic">M</text>')
-    svg.append(f'<circle cx="808" cy="68" r="40" fill="none" stroke="#e5989b" stroke-width="1.5" stroke-opacity="0.6"/>')
+    svg.append(f'<circle cx="808" cy="68" r="40" fill="url(#avatar-bg)"/>')
+    # Decorative subtle inner aura
+    svg.append(f'<circle cx="808" cy="68" r="28" fill="#e5989b" fill-opacity="0.1"/>')
+    # Monogram "M" in elegant italic serif
+    svg.append(f'<text x="808" y="77" text-anchor="middle" fill="#e5989b" font-size="28" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="600">M</text>')
+    # Fine border ring
+    svg.append(f'<circle cx="808" cy="68" r="40" fill="none" stroke="#e5989b" stroke-width="1.5" stroke-opacity="0.5"/>')
     
     # Divider 1
     svg.append('<line x1="42" y1="136" x2="848" y2="136" stroke="#1c2128" stroke-width="1"/>')
@@ -328,7 +326,6 @@ def generate_svg(output_path="profile-card.svg"):
     row1 = [ai_models[0], ai_models[1], ai_models[2]]
     row2 = [ai_models[3], ai_models[4], ai_models[5]]
     
-    # Column start & pct end coordinates
     cols_cfg = [
         (42, 230),
         (330, 520),
@@ -401,20 +398,20 @@ def generate_svg(output_path="profile-card.svg"):
     # Divider 4
     svg.append('<line x1="42" y1="652" x2="848" y2="652" stroke="#1c2128" stroke-width="1"/>')
     
-    # ================= FOOTER LINKS =================
+    # ================= FOOTER LINKS (Pure Vector SVG Text) =================
     svg.append('<g class="font-sans">')
     svg.append('  <text x="445" y="684" text-anchor="middle">')
-    links = [
-        ("mohitxcodes.in", "https://mohitxcodes.in"),
-        ("insighted", "https://github.com/mohitxcodes/InsightEd"),
-        ("linkedin", "https://linkedin.com/in/mohitxcodes"),
-        ("x.com", "https://x.com/mohitxcodes"),
-        ("contact@mohitxcodes.in", "mailto:contact@mohitxcodes.in"),
-        ("tokenmaxxing", "https://tokenmaxxing.sh")
+    link_labels = [
+        "mohitxcodes.in",
+        "insighted",
+        "linkedin",
+        "x.com",
+        "contact@mohitxcodes.in",
+        "tokenmaxxing"
     ]
-    for i, (label, url) in enumerate(links):
-        svg.append(f'    <tspan class="footer-link"><a href="{url}" target="_blank" fill="#58a6ff">{label}</a></tspan>')
-        if i < len(links) - 1:
+    for i, label in enumerate(link_labels):
+        svg.append(f'    <tspan class="footer-link">{label}</tspan>')
+        if i < len(link_labels) - 1:
             svg.append('    <tspan class="footer-sep"> • </tspan>')
     svg.append('  </text>')
     svg.append('</g>')

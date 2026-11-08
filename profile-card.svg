@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 715" width="100%" height="100%" style="background: transparent;">
 <defs>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
-      
-      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif; }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; }
       .font-serif { font-family: "Playfair Display", Georgia, Baskerville, "Times New Roman", serif; }
-      .font-mono { font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+      .font-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
       
       .title-greeting { font-size: 36px; font-weight: 500; fill: #f0f6fc; letter-spacing: -0.5px; }
       .title-name { font-size: 38px; font-style: italic; font-weight: 600; fill: #e5989b; }
@@ -58,6 +56,11 @@
       <stop offset="100%" stop-color="#090d16" />
     </linearGradient>
     
+    <linearGradient id="avatar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d1522" />
+      <stop offset="100%" stop-color="#111726" />
+    </linearGradient>
+    
     <linearGradient id="avatar-ring" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#e5989b" />
       <stop offset="100%" stop-color="#38bdf8" />
@@ -73,8 +76,10 @@
   <text x="42" y="110" class="subtitle">building InsightEd, an ai-powered video learning & quiz platform.</text>
 </g>
 <circle cx="808" cy="68" r="44" fill="none" stroke="url(#avatar-ring)" stroke-width="2" class="pulse-ring"/>
-<image href="data:image/jpeg;base64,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WVehSxFN0q0VKL3TSafqnoxptO6PZtH+OMRQJrekurBSTNZMCGbPA2MRgY77jyOnPHb2PxG8I6hM0UOuW6MF3E3AaFcZA+84AJ56ZzXzFRX51mXhXkWLk50Oak/7ruvukn9yaR2Qx1WO+p9Wf8Jd4a/6GHSf/A2P/wCKqnf/ABB8J6b5fn67aP5mcfZ2M+MY6+WGx174z+FfL9FeTS8HcuUk6mIm15KKf32f5FvMJ9Ej2/Wvjdp8G+LRdOlunG9RNcHy0yPusFGWYHrg7Tj68eWeIfF2t+KJi+p3rvEG3Jbp8sScnGFHcbiMnJx1JrDor7jJODcmyZqeFo+//NL3pfe9v+3UjmqYipU0k9Aooor6gwCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k=" x="768" y="28" width="80" height="80" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>
-<circle cx="808" cy="68" r="40" fill="none" stroke="#e5989b" stroke-width="1.5" stroke-opacity="0.6"/>
+<circle cx="808" cy="68" r="40" fill="url(#avatar-bg)"/>
+<circle cx="808" cy="68" r="28" fill="#e5989b" fill-opacity="0.1"/>
+<text x="808" y="77" text-anchor="middle" fill="#e5989b" font-size="28" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="600">M</text>
+<circle cx="808" cy="68" r="40" fill="none" stroke="#e5989b" stroke-width="1.5" stroke-opacity="0.5"/>
 <line x1="42" y1="136" x2="848" y2="136" stroke="#1c2128" stroke-width="1"/>
 <g class="font-sans">
   <text x="42" y="164" class="section-label">GITHUB</text>
@@ -395,17 +400,17 @@
 <line x1="42" y1="652" x2="848" y2="652" stroke="#1c2128" stroke-width="1"/>
 <g class="font-sans">
   <text x="445" y="684" text-anchor="middle">
-    <tspan class="footer-link"><a href="https://mohitxcodes.in" target="_blank" fill="#58a6ff">mohitxcodes.in</a></tspan>
+    <tspan class="footer-link">mohitxcodes.in</tspan>
     <tspan class="footer-sep"> • </tspan>
-    <tspan class="footer-link"><a href="https://github.com/mohitxcodes/InsightEd" target="_blank" fill="#58a6ff">insighted</a></tspan>
+    <tspan class="footer-link">insighted</tspan>
     <tspan class="footer-sep"> • </tspan>
-    <tspan class="footer-link"><a href="https://linkedin.com/in/mohitxcodes" target="_blank" fill="#58a6ff">linkedin</a></tspan>
+    <tspan class="footer-link">linkedin</tspan>
     <tspan class="footer-sep"> • </tspan>
-    <tspan class="footer-link"><a href="https://x.com/mohitxcodes" target="_blank" fill="#58a6ff">x.com</a></tspan>
+    <tspan class="footer-link">x.com</tspan>
     <tspan class="footer-sep"> • </tspan>
-    <tspan class="footer-link"><a href="mailto:contact@mohitxcodes.in" target="_blank" fill="#58a6ff">contact@mohitxcodes.in</a></tspan>
+    <tspan class="footer-link">contact@mohitxcodes.in</tspan>
     <tspan class="footer-sep"> • </tspan>
-    <tspan class="footer-link"><a href="https://tokenmaxxing.sh" target="_blank" fill="#58a6ff">tokenmaxxing</a></tspan>
+    <tspan class="footer-link">tokenmaxxing</tspan>
   </text>
 </g>
 </svg>
